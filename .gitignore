@@ -1,2 +1,5 @@
 *.exe
 *.o
+*.obj
+.DS_Store
+careersync
