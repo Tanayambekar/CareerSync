@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CareerSync - Smart Resume-Job Matching & Skill Gap Analysis</title>
+  <title>CareerSync - Smart Resume-Job Matching &amp; Skill Gap Analysis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -54,472 +54,113 @@
       z-index: 50;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       background: linear-gradient(135deg, #2563eb, #4f46e5);
       border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-weight: 800;
-      font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 800; font-size: 20px;
       box-shadow: 0 4px 10px rgba(37,99,235,0.3);
     }
-
-    .brand-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--neutral-900);
-      letter-spacing: -0.5px;
-    }
-
+    .brand-title { font-size: 20px; font-weight: 800; color: var(--neutral-900); letter-spacing: -0.5px; }
     .brand-tag {
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
+      background: var(--primary-light); color: var(--primary);
+      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase;
     }
 
     .server-status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 20px;
-      background: var(--neutral-100);
-      border: 1px solid var(--neutral-200);
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600;
+      padding: 6px 14px; border-radius: 20px;
+      background: var(--neutral-100); border: 1px solid var(--neutral-200);
       font-family: 'JetBrains Mono', monospace;
     }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #94a3b8;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
     .dot.online { background: #10b981; box-shadow: 0 0 8px #10b981; }
-    .dot.offline { background: #f59e0b; }
 
-    main {
-      flex: 1;
-      max-width: 1400px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 24px;
-    }
-
-    .grid-main {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 980px) {
-      .grid-main { grid-template-columns: 1fr; }
-    }
+    main { flex: 1; max-width: 1400px; width: 100%; margin: 0 auto; padding: 24px; }
+    .grid-main { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; margin-bottom: 24px; }
+    @media (max-width: 980px) { .grid-main { grid-template-columns: 1fr; } }
 
     .panel {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--neutral-200);
-      display: flex;
-      flex-direction: column;
+      background: var(--card-bg); border-radius: 16px; padding: 24px;
+      box-shadow: var(--shadow-md); border: 1px solid var(--neutral-200);
+      display: flex; flex-direction: column;
     }
+    .panel-title { font-size: 17px; font-weight: 700; color: var(--neutral-900); display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .panel-subtitle { font-size: 13px; color: var(--neutral-600); margin-bottom: 16px; }
 
-    .panel-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--neutral-900);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .panel-subtitle {
-      font-size: 13px;
-      color: var(--neutral-600);
-      margin-bottom: 16px;
-    }
-
-    /* File upload area */
     .upload-dropzone {
-      border: 2px dashed #93c5fd;
-      background: #f8fafc;
-      border-radius: 14px;
-      padding: 24px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      margin-bottom: 16px;
+      display: block;
+      border: 2px dashed #93c5fd; background: #f8fafc; border-radius: 14px;
+      padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s; margin-bottom: 10px;
     }
+    .upload-dropzone:hover { background: var(--primary-light); border-color: var(--primary); }
+    .upload-icon { font-size: 30px; margin-bottom: 6px; }
+    .upload-text { font-size: 14px; font-weight: 600; color: var(--neutral-800); }
+    .upload-subtext { font-size: 12px; color: #64748b; margin-top: 4px; }
+    .upload-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .file-input { font-size: 12.5px; color: var(--neutral-700); max-width: 100%; }
 
-    .upload-dropzone:hover, .upload-dropzone.dragover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-    }
-
-    .upload-icon {
-      font-size: 32px;
-      margin-bottom: 8px;
-    }
-
-    .upload-text {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--neutral-800);
-    }
-
-    .upload-subtext {
-      font-size: 12px;
-      color: #64748b;
-      margin-top: 4px;
-    }
-
-    /* Sample resumes pill bar */
-    .sample-bar {
-      margin-bottom: 16px;
-    }
-
-    .sample-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--neutral-600);
-      margin-bottom: 8px;
-    }
-
-    .sample-buttons {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .sample-bar { margin-bottom: 16px; }
+    .sample-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--neutral-600); margin-bottom: 8px; }
+    .sample-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-sample {
-      background: white;
-      border: 1px solid var(--neutral-300);
-      color: var(--neutral-700);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s;
+      background: white; border: 1px solid var(--neutral-300); color: var(--neutral-700);
+      padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+      font-family: inherit;
     }
-
     .btn-sample:hover, .btn-sample.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
+      background: var(--primary); color: white; border-color: var(--primary);
       box-shadow: 0 2px 8px rgba(37,99,235,0.25);
     }
 
     textarea {
-      width: 100%;
-      height: 180px;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--neutral-300);
-      font-family: inherit;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--neutral-800);
-      resize: vertical;
-      outline: none;
-      background: #fafafa;
+      width: 100%; height: 180px; padding: 14px; border-radius: 12px;
+      border: 1px solid var(--neutral-300); font-family: inherit; font-size: 13px;
+      line-height: 1.5; color: var(--neutral-800); resize: vertical; outline: none; background: #fafafa;
     }
+    textarea:focus { border-color: var(--primary); background: white; }
 
-    /* Predefined Job Cards (Locked) */
-    .job-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .job-cards { display: flex; flex-direction: column; gap: 12px; }
     .job-card {
-      border: 2px solid var(--neutral-200);
-      border-radius: 12px;
-      padding: 16px;
-      cursor: pointer;
-      transition: all 0.2s;
-      background: #fafafa;
-      position: relative;
+      display: block;
+      border: 2px solid var(--neutral-200); border-radius: 12px; padding: 16px;
+      cursor: pointer; transition: all 0.2s; background: #fafafa; position: relative;
     }
-
-    .job-card:hover {
-      border-color: #93c5fd;
-      background: white;
-    }
-
-    .job-card.selected {
-      border-color: var(--primary);
-      background: #f0f7ff;
+    .job-card input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+    .job-card:hover { border-color: #93c5fd; background: white; }
+    .job-card:has(input[type="radio"]:checked) {
+      border-color: var(--primary); background: #f0f7ff;
       box-shadow: 0 4px 12px rgba(37,99,235,0.12);
     }
-
-    .job-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .job-card-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--neutral-900);
-    }
-
-    .job-card-company {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--primary);
-    }
-
+    .job-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .job-card-title { font-size: 15px; font-weight: 700; color: var(--neutral-900); }
+    .job-card-company { font-size: 12px; font-weight: 600; color: var(--primary); }
     .lock-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #e2e8f0;
-      color: #475569;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 6px;
+      display: inline-flex; align-items: center; gap: 4px; background: #e2e8f0;
+      color: #475569; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
     }
+    .req-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .req-badge { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+    .req-must { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .req-bonus { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
 
-    .req-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .req-badge {
-      font-size: 11.5px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-
-    .req-must {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-    }
-
-    .req-bonus {
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
-    }
-
-    /* Action bar */
-    .action-bar {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin: 12px 0 28px 0;
-    }
-
+    .action-bar { display: flex; justify-content: center; gap: 16px; margin: 12px 0 28px 0; }
     .btn-analyze {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: white;
-      border: none;
-      padding: 16px 40px;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 6px 18px rgba(37,99,235,0.4);
-      transition: all 0.2s;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; border: none;
+      padding: 16px 40px; border-radius: 14px; font-size: 16px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 6px 18px rgba(37,99,235,0.4); transition: all 0.2s; font-family: inherit;
     }
+    .btn-analyze:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.5); }
 
-    .btn-analyze:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(37,99,235,0.5);
-    }
-
-    /* Results */
-    #resultsSection {
-      display: none;
-      animation: fadeIn 0.4s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-score-card {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      color: white;
-      border-radius: 20px;
-      padding: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .score-circle {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      background: conic-gradient(var(--primary) calc(var(--pct) * 1%), #334155 0);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .score-circle-inner {
-      width: 104px;
-      height: 104px;
-      background: #0f172a;
-      border-radius: 50%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .score-number {
-      font-size: 32px;
-      font-weight: 800;
-      color: white;
-      line-height: 1;
-    }
-
-    .score-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #94a3b8;
-      margin-top: 4px;
-    }
-
-    .hero-info h2 {
-      font-size: 26px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .hero-info p {
-      color: #94a3b8;
-      font-size: 15px;
-    }
-
-    .fit-status-badge {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-weight: 700;
-      font-size: 13px;
-    }
-
-    .fit-high { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid #059669; }
-    .fit-med { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid #d97706; }
-    .fit-low { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid #dc2626; }
-
-    .results-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 24px;
-    }
-
-    @media (max-width: 950px) {
-      .results-grid { grid-template-columns: 1fr; }
-    }
-
-    .badges-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .skill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .tag-matched {
-      background: var(--success-light);
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-    }
-
-    .tag-gap {
-      background: var(--danger-light);
-      color: #991b1b;
-      border: 1px solid #fecaca;
-    }
-
-    .tag-extra {
-      background: var(--primary-light);
-      color: #1e40af;
-      border: 1px solid #bfdbfe;
-    }
-
-    .advice-card {
-      background: #f8fafc;
-      border-left: 4px solid var(--primary);
-      padding: 16px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--neutral-700);
-    }
-
-    .advice-card.critical {
-      border-left-color: var(--danger);
-      background: #fef2f2;
-    }
-
-    .bar-item { margin-bottom: 14px; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-    .bar-track { background: var(--neutral-100); height: 8px; border-radius: 4px; overflow: hidden; }
-    .bar-progress { height: 100%; background: var(--primary); border-radius: 4px; }
-
+    code { background: rgba(148,163,184,0.18); padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
     footer {
-      background: white;
-      border-top: 1px solid var(--neutral-200);
-      padding: 20px 32px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--neutral-600);
-      margin-top: auto;
+      background: white; border-top: 1px solid var(--neutral-200); padding: 20px 32px;
+      text-align: center; font-size: 13px; color: var(--neutral-600); margin-top: auto;
     }
   </style>
 </head>
@@ -530,455 +171,153 @@
       <div class="brand-icon">CS</div>
       <div>
         <div class="brand-title">CareerSync</div>
-        <div style="font-size:11px; color:#64748b;">Smart Resume–Job Matching & Skill Gap Analysis</div>
+        <div style="font-size:11px; color:#64748b;">Smart Resume–Job Matching &amp; Skill Gap Analysis</div>
       </div>
       <span class="brand-tag">v1.0</span>
     </div>
-    
-    <div class="server-status" id="serverStatusBadge">
-      <div class="dot" id="serverDot"></div>
-      <span id="serverStatusText">Checking C++ Backend...</span>
+    <div class="server-status">
+      <div class="dot"></div>
+      <span>Requires C++ Server (start_server.bat)</span>
     </div>
   </header>
 
   <main>
-    <div class="grid-main">
-      <!-- Left: Upload Resume & Samples -->
-      <div class="panel">
-        <div class="panel-title">
-          <span>📄 Candidate Resume</span>
-        </div>
-        <div class="panel-subtitle">Upload your resume file or test with preloaded candidate profiles below.</div>
+    <form method="POST" action="http://localhost:8080/analyze" enctype="multipart/form-data">
+      <input type="hidden" name="activeSample" value="cpp">
+      <input type="hidden" name="resumeMeta" value="Loaded: Aarav Sharma (C++ Systems)">
 
-        <!-- File Upload Area -->
-        <input type="file" id="resumeFileInput" accept=".txt,.pdf,.docx,.doc" style="display:none;" onchange="handleFileUpload(event)">
-        <div class="upload-dropzone" id="dropZone" onclick="document.getElementById('resumeFileInput').click()">
-          <div class="upload-icon">📁</div>
-          <div class="upload-text">Click to Browse or Drag & Drop Resume File</div>
-          <div class="upload-subtext">Supports text-based resumes (.txt, .pdf, .doc)</div>
-        </div>
+      <div class="grid-main">
+        <!-- Left: Upload Resume & Samples -->
+        <div class="panel">
+          <div class="panel-title"><span>📄 Candidate Resume</span></div>
+          <div class="panel-subtitle">Upload your resume file, edit text directly, or test with preloaded candidate profiles below.</div>
 
-        <!-- Sample Resume Buttons -->
-        <div class="sample-bar">
-          <div class="sample-label">Or Load a Preloaded Sample Resume:</div>
-          <div class="sample-buttons">
-            <button class="btn-sample active" id="btn-sample-cpp" onclick="selectSampleResume('cpp')">
-              👨‍💻 1. Aarav (C++ Systems)
-            </button>
-            <button class="btn-sample" id="btn-sample-web" onclick="selectSampleResume('web')">
-              🌐 2. Ananya (Full-Stack)
-            </button>
-            <button class="btn-sample" id="btn-sample-data" onclick="selectSampleResume('data')">
-              📊 3. Rohan (Data Analyst)
-            </button>
-            <button class="btn-sample" id="btn-sample-fresh" onclick="selectSampleResume('fresh')">
-              🐣 4. Aditya (1st Year CSE)
-            </button>
+          <label class="upload-dropzone" for="resumeFileInput">
+            <div class="upload-icon">📁</div>
+            <div class="upload-text">Click to Browse or Drag &amp; Drop Resume File</div>
+            <div class="upload-subtext">Supports text-based resumes (.txt, .pdf, .doc)</div>
+          </label>
+          <div class="upload-controls">
+            <input type="file" id="resumeFileInput" name="resumeFile" class="file-input" accept=".txt,.pdf,.docx,.doc">
+            <button type="submit" name="action" value="upload" class="btn-sample">📤 Load Selected File</button>
           </div>
-        </div>
 
-        <!-- Active Resume Content Viewer -->
-        <div style="font-size:12px; font-weight:700; color:#64748b; margin-bottom:6px;">
-          Resume Content Preview (<span id="resumeMeta">Loaded: Aarav Sharma</span>):
-        </div>
-        <textarea id="resumeInput" readonly placeholder="Uploaded resume text will appear here..."></textarea>
-      </div>
-
-      <!-- Right: Predefined Job Requirements (Locked) -->
-      <div class="panel">
-        <div class="panel-title">
-          <span>💼 Target Job Profile</span>
-          <span class="lock-pill">🔒 Predefined Requirements</span>
-        </div>
-        <div class="panel-subtitle">Select the target internship or role. All skill requirements are standardized and locked.</div>
-
-        <!-- Predefined Job Cards -->
-        <div class="job-cards">
-          <!-- Job 1 -->
-          <div class="job-card selected" id="card-job-cpp" onclick="selectJobRole('cpp')">
-            <div class="job-card-header">
-              <span class="job-card-title">Junior C++ Systems & Software Engineer</span>
-              <span class="job-card-company">TechNova Systems</span>
-            </div>
-            <div style="font-size:12px; color:#64748b;">Low-latency systems, memory allocators & infrastructure</div>
-            <div class="req-list">
-              <span class="req-badge req-must">Must: C++</span>
-              <span class="req-badge req-must">Must: OOP</span>
-              <span class="req-badge req-must">Must: DSA</span>
-              <span class="req-badge req-must">Must: Operating Systems</span>
-              <span class="req-badge req-must">Must: Linux</span>
-              <span class="req-badge req-must">Must: Git</span>
-              <span class="req-badge req-must">Must: DBMS / SQL</span>
-              <span class="req-badge req-bonus">Bonus: Docker</span>
-              <span class="req-badge req-bonus">Bonus: CMake</span>
-              <span class="req-badge req-bonus">Bonus: Qt</span>
+          <div class="sample-bar">
+            <div class="sample-label">Or Load a Preloaded Sample Resume:</div>
+            <div class="sample-buttons">
+              <button type="submit" name="sample" value="cpp" class="btn-sample active">👨‍💻 1. Aarav (C++ Systems)</button>
+              <button type="submit" name="sample" value="web" class="btn-sample">🌐 2. Ananya (Full-Stack)</button>
+              <button type="submit" name="sample" value="data" class="btn-sample">📊 3. Rohan (Data Analyst)</button>
+              <button type="submit" name="sample" value="fresh" class="btn-sample">🐣 4. Aditya (1st Year CSE)</button>
             </div>
           </div>
 
-          <!-- Job 2 -->
-          <div class="job-card" id="card-job-web" onclick="selectJobRole('web')">
-            <div class="job-card-header">
-              <span class="job-card-title">Full-Stack Web Development Intern</span>
-              <span class="job-card-company">NovaCloud Digital</span>
-            </div>
-            <div style="font-size:12px; color:#64748b;">Modern React frontends, Node.js APIs & cloud services</div>
-            <div class="req-list">
-              <span class="req-badge req-must">Must: JavaScript</span>
-              <span class="req-badge req-must">Must: TypeScript</span>
-              <span class="req-badge req-must">Must: React</span>
-              <span class="req-badge req-must">Must: Node.js</span>
-              <span class="req-badge req-must">Must: REST APIs</span>
-              <span class="req-badge req-must">Must: MongoDB</span>
-              <span class="req-badge req-must">Must: Git</span>
-              <span class="req-badge req-bonus">Bonus: Docker</span>
-              <span class="req-badge req-bonus">Bonus: AWS</span>
-              <span class="req-badge req-bonus">Bonus: PostgreSQL</span>
-            </div>
+          <div style="font-size:12px; font-weight:700; color:#64748b; margin-bottom:6px;">
+            Resume Content Preview (<span>Loaded: Aarav Sharma (C++ Systems)</span>):
           </div>
+          <textarea id="resumeInput" name="resumeText" placeholder="Uploaded resume text or paste your resume here...">Aarav Sharma
+Email: aarav.sharma@example.com | Bengaluru, India
+GitHub: github.com/aarav-cpp
 
-          <!-- Job 3 -->
-          <div class="job-card" id="card-job-data" onclick="selectJobRole('data')">
-            <div class="job-card-header">
-              <span class="job-card-title">Associate Data Analyst & Engineering Intern</span>
-              <span class="job-card-company">InsightMetrics Analytics</span>
-            </div>
-            <div style="font-size:12px; color:#64748b;">Relational pipelines, business analytics & Python processing</div>
-            <div class="req-list">
-              <span class="req-badge req-must">Must: Python</span>
-              <span class="req-badge req-must">Must: SQL</span>
-              <span class="req-badge req-must">Must: DBMS</span>
-              <span class="req-badge req-must">Must: PostgreSQL</span>
-              <span class="req-badge req-must">Must: REST APIs</span>
-              <span class="req-badge req-must">Must: DSA</span>
-              <span class="req-badge req-bonus">Bonus: Linux</span>
-              <span class="req-badge req-bonus">Bonus: Git</span>
-              <span class="req-badge req-bonus">Bonus: Docker</span>
-            </div>
-          </div>
+SUMMARY
+Pre-final year Computer Science Engineering student specializing in high-performance systems programming, modern C++ (C++11/C++14), and low-latency algorithms.
+
+TECHNICAL SKILLS
+- Programming Languages: C++, C, Python, SQL
+- Core Fundamentals: Data Structures &amp; Algorithms, Object-Oriented Programming (OOP), Operating Systems, DBMS
+- Systems &amp; Tools: Linux, Git, GitHub, CMake, Docker, Postman, SQLite
+- Concepts: Multithreading, Concurrency, Socket Programming, REST APIs
+
+PROJECTS
+1. In-Memory Distributed Cache (C++, Linux, Mutex Locks):
+- High-performance key-value cache engine supporting LRU eviction.
+- Benchmarked with CMake; handled 40,000+ ops/sec.</textarea>
         </div>
-      </div>
-    </div>
 
-    <!-- Central Action Button -->
-    <div class="action-bar">
-      <button class="btn-analyze" id="analyzeBtn" onclick="performAnalysis()">
-        <span>⚡ Run C++ Matching & Skill Gap Analysis</span>
-      </button>
-    </div>
-
-    <!-- Results Section -->
-    <div id="resultsSection">
-      <!-- Hero Score Header -->
-      <div class="hero-score-card">
-        <div class="hero-info">
-          <h2 id="resultRoleCompany">Target Role Analysis</h2>
-          <p id="resultCandidateName">Analysis for: Candidate</p>
-          <div id="resultFitStatus" class="fit-status-badge fit-high">Match Status</div>
-          <div id="engineSourceText" style="font-size:12px; color:#38bdf8; margin-top:8px; font-family:'JetBrains Mono', monospace;">
-            ⚙️ Calculated by C++ Native Core Engine
+        <!-- Right: Predefined Job Requirements (Locked) -->
+        <div class="panel">
+          <div class="panel-title">
+            <span>💼 Target Job Profile</span>
+            <span class="lock-pill">🔒 Predefined Requirements</span>
           </div>
-        </div>
-        <div class="score-circle" id="scoreCircle" style="--pct: 0;">
-          <div class="score-circle-inner">
-            <div class="score-number" id="scoreNum">0%</div>
-            <div class="score-label">Fit Score</div>
+          <div class="panel-subtitle">Select the target internship or role. All skill requirements are standardized and locked.</div>
+
+          <div class="job-cards">
+            <label class="job-card">
+              <input type="radio" name="jobKey" value="cpp" checked>
+              <div class="job-card-header">
+                <span class="job-card-title">Junior C++ Systems &amp; Software Engineer</span>
+                <span class="job-card-company">TechNova Systems</span>
+              </div>
+              <div style="font-size:12px; color:#64748b;">Low-latency systems, memory allocators &amp; infrastructure</div>
+              <div class="req-list">
+                <span class="req-badge req-must">Must: C++</span>
+                <span class="req-badge req-must">Must: OOP</span>
+                <span class="req-badge req-must">Must: DSA</span>
+                <span class="req-badge req-must">Must: Operating Systems</span>
+                <span class="req-badge req-must">Must: Linux</span>
+                <span class="req-badge req-must">Must: Git</span>
+                <span class="req-badge req-must">Must: DBMS / SQL</span>
+                <span class="req-badge req-bonus">Bonus: Docker</span>
+                <span class="req-badge req-bonus">Bonus: CMake</span>
+                <span class="req-badge req-bonus">Bonus: Qt</span>
+              </div>
+            </label>
+
+            <label class="job-card">
+              <input type="radio" name="jobKey" value="web">
+              <div class="job-card-header">
+                <span class="job-card-title">Full-Stack Web Development Intern</span>
+                <span class="job-card-company">NovaCloud Digital</span>
+              </div>
+              <div style="font-size:12px; color:#64748b;">Modern React frontends, Node.js APIs &amp; cloud services</div>
+              <div class="req-list">
+                <span class="req-badge req-must">Must: JavaScript</span>
+                <span class="req-badge req-must">Must: TypeScript</span>
+                <span class="req-badge req-must">Must: React</span>
+                <span class="req-badge req-must">Must: Node.js</span>
+                <span class="req-badge req-must">Must: REST APIs</span>
+                <span class="req-badge req-must">Must: MongoDB</span>
+                <span class="req-badge req-must">Must: Git</span>
+                <span class="req-badge req-bonus">Bonus: Docker</span>
+                <span class="req-badge req-bonus">Bonus: AWS</span>
+                <span class="req-badge req-bonus">Bonus: PostgreSQL</span>
+              </div>
+            </label>
+
+            <label class="job-card">
+              <input type="radio" name="jobKey" value="data">
+              <div class="job-card-header">
+                <span class="job-card-title">Associate Data Analyst &amp; Engineering Intern</span>
+                <span class="job-card-company">InsightMetrics Analytics</span>
+              </div>
+              <div style="font-size:12px; color:#64748b;">Relational pipelines, business analytics &amp; Python processing</div>
+              <div class="req-list">
+                <span class="req-badge req-must">Must: Python</span>
+                <span class="req-badge req-must">Must: SQL</span>
+                <span class="req-badge req-must">Must: DBMS</span>
+                <span class="req-badge req-must">Must: PostgreSQL</span>
+                <span class="req-badge req-must">Must: REST APIs</span>
+                <span class="req-badge req-must">Must: DSA</span>
+                <span class="req-badge req-bonus">Bonus: Linux</span>
+                <span class="req-badge req-bonus">Bonus: Git</span>
+                <span class="req-badge req-bonus">Bonus: Docker</span>
+              </div>
+            </label>
           </div>
         </div>
       </div>
 
-      <!-- Detail Grid -->
-      <div class="results-grid">
-        <!-- Left: Skills analysis -->
-        <div>
-          <!-- Matched Skills -->
-          <div class="panel" style="margin-bottom: 20px;">
-            <div class="panel-title" style="color: #065f46;">
-              ✓ Matched Skills (<span id="matchedCount">0</span>)
-            </div>
-            <p style="font-size:13px; color:#64748b; margin-top:4px;">Skills verified in your resume that meet the target requirements.</p>
-            <div class="badges-container" id="matchedBadges"></div>
-          </div>
-
-          <!-- Skill Gaps -->
-          <div class="panel" style="margin-bottom: 20px;">
-            <div class="panel-title" style="color: #991b1b;">
-              ✗ Identified Skill Gaps (<span id="gapCount">0</span>)
-            </div>
-            <p style="font-size:13px; color:#64748b; margin-top:4px;">Required qualifications not detected in your resume.</p>
-            <div class="badges-container" id="gapBadges"></div>
-          </div>
-
-          <!-- Extra Resume Strengths -->
-          <div class="panel" style="margin-bottom: 20px;">
-            <div class="panel-title" style="color: #1e40af;">
-              ★ Additional Candidate Strengths (<span id="extraCount">0</span>)
-            </div>
-            <p style="font-size:13px; color:#64748b; margin-top:4px;">Skills in your resume that provide bonus engineering capability.</p>
-            <div class="badges-container" id="extraBadges"></div>
-          </div>
-
-          <!-- Recommendations -->
-          <div class="panel">
-            <div class="panel-title">
-              💡 Actionable Recommendations
-            </div>
-            <div style="margin-top:14px;" id="adviceList"></div>
-          </div>
-        </div>
-
-        <!-- Right: Category Breakdown & C++ Control -->
-        <div>
-          <div class="panel" style="margin-bottom: 24px;">
-            <div class="panel-title">📊 Category Alignment</div>
-            <div style="margin-top: 16px;" id="categoryList"></div>
-          </div>
-
-          <div class="panel" style="background:#0f172a; color:white; border-color:#334155;">
-            <div class="panel-title" style="color:#38bdf8;">
-              💻 C++ Backend Control
-            </div>
-            <p style="font-size:13px; color:#94a3b8; margin: 10px 0 14px 0; line-height: 1.5;">
-              To start or restart the native C++ HTTP server, double-click <code>start_server.bat</code> inside the <code>C++ pbl</code> folder.
-            </p>
-            <pre style="background:#1e293b; padding:12px; border-radius:8px; font-family:'JetBrains Mono', monospace; font-size:12px; color:#a5f3fc; overflow-x:auto;">
-# Native C++ Server:
-.\careersync.exe --server 8080</pre>
-          </div>
-        </div>
+      <div class="action-bar">
+        <button type="submit" name="action" value="analyze" formaction="http://localhost:8080/analyze#resultsSection" class="btn-analyze">
+          <span>⚡ Run C++ Matching &amp; Skill Gap Analysis</span>
+        </button>
       </div>
-    </div>
+    </form>
   </main>
 
   <footer>
-    CareerSync System | Pure C++14 Engine & Winsock2 | Designed for CSE PBL (Project-Based Learning)
+    CareerSync System | Pure C++14 Engine &amp; Native HTTP Server | Designed for CSE PBL (Project-Based Learning)
   </footer>
-
-  <script>
-    const API_URL = "http://localhost:8080";
-    let activeJobKey = "cpp";
-
-    // 4 Distinct Preloaded Sample Resumes
-    const SAMPLE_RESUMES = {
-      cpp: `Aarav Sharma\nEmail: aarav.sharma@example.com | Bengaluru, India\nGitHub: github.com/aarav-cpp\n\nSUMMARY\nPre-final year Computer Science Engineering student specializing in high-performance systems programming, modern C++ (C++11/C++14), and low-latency algorithms.\n\nTECHNICAL SKILLS\n- Programming Languages: C++, C, Python, SQL\n- Core Fundamentals: Data Structures & Algorithms, Object-Oriented Programming (OOP), Operating Systems, DBMS\n- Systems & Tools: Linux, Git, GitHub, CMake, Docker, Postman, SQLite\n- Concepts: Multithreading, Concurrency, Socket Programming, REST APIs\n\nPROJECTS\n1. In-Memory Distributed Cache (C++, Linux, Mutex Locks):\n- High-performance key-value cache engine supporting LRU eviction.\n- Benchmarked with CMake; handled 40,000+ ops/sec.`,
-
-      web: `Ananya Verma\nEmail: ananya.v@example.com | New Delhi, India\nGitHub: github.com/ananya-web\n\nSUMMARY\nMotivated Full-Stack Web Developer experienced in modern JavaScript, TypeScript, React, Node.js, and MongoDB.\n\nTECHNICAL SKILLS\n- Frontend: JavaScript, TypeScript, React, HTML, CSS\n- Backend: Node.js, Express.js, REST APIs, JSON\n- Databases: MongoDB, PostgreSQL, SQLite\n- Tools & DevOps: Git, GitHub, Docker, Postman, AWS`,
-
-      data: `Rohan Iyer\nEmail: rohan.iyer@example.com | Hyderabad, India\nGitHub: github.com/rohan-data\n\nSUMMARY\nData Analyst & Engineering student with strong command of Python, SQL, and Relational Database Systems.\n\nTECHNICAL SKILLS\n- Languages: Python, SQL, C++\n- Databases: PostgreSQL, MySQL, SQLite, MongoDB\n- Fundamentals: Database Management Systems (DBMS), Data Structures & Algorithms, Object-Oriented Programming\n- Tools: Git, Linux, Postman, Docker, REST APIs, JSON`,
-
-      fresh: `Aditya Patil\nEmail: aditya.patil@example.com | Pune, India\nGitHub: github.com/aditya-fresher\n\nSUMMARY\nFirst-year Computer Science undergraduate student with basic foundations in C programming, introductory C++, HTML, and problem-solving concepts.\n\nTECHNICAL SKILLS\n- Programming: C, C++ (Basics)\n- Web: HTML, CSS\n- Fundamentals: Basic Data Structures, Logic Building\n- Tools: Git, Windows Command Line`
-    };
-
-    // Predefined Standard Job Postings (Locked requirements)
-    const PREDEFINED_JOBS = {
-      cpp: `Job Title: Junior C++ Systems & Software Engineer\nCompany: TechNova Systems\n\nMust-Have Requirements:\n- Strong knowledge of C++ and Object-Oriented Programming (OOP).\n- Solid grounding in Data Structures & Algorithms (DSA) and Operating Systems.\n- Hands-on comfort with Linux command line and Git.\n- Working knowledge of DBMS and relational databases (SQL).\n\nGood to Have / Bonus Qualifications:\n- Experience with Docker containerization.\n- Knowledge of Qt framework or GUI application development.\n- Familiarity with CMake build systems.`,
-
-      web: `Job Title: Full-Stack Web Development Intern\nCompany: NovaCloud Digital\n\nRequirements:\n- Strong foundations in JavaScript, TypeScript, HTML, and CSS.\n- Hands-on experience with React and Node.js.\n- Database knowledge with MongoDB or PostgreSQL.\n- Experience with REST APIs and Git version control.\n- Bonus: Docker containerization and AWS exposure.`,
-
-      data: `Job Title: Associate Data Analyst & Engineering Intern\nCompany: InsightMetrics Analytics\n\nRequirements:\n- Strong command of Python and SQL.\n- Deep understanding of Database Management Systems (DBMS) and MySQL or PostgreSQL.\n- Experience working with REST APIs and JSON data pipelines.\n- Good problem solving skills with Data Structures & Algorithms.\n- Bonus: Linux shell scripting, Docker, and Git.`
-    };
-
-    function selectSampleResume(key) {
-      document.querySelectorAll('.btn-sample').forEach(b => b.classList.remove('active'));
-      const btn = document.getElementById(`btn-sample-${key}`);
-      if (btn) btn.classList.add('active');
-
-      document.getElementById('resumeInput').value = SAMPLE_RESUMES[key];
-      const names = { cpp: 'Aarav Sharma (C++ Systems)', web: 'Ananya Verma (Full-Stack)', data: 'Rohan Iyer (Data Analyst)', fresh: 'Aditya Patil (1st Year CSE)' };
-      document.getElementById('resumeMeta').innerText = `Loaded: ${names[key]}`;
-    }
-
-    function selectJobRole(key) {
-      activeJobKey = key;
-      document.querySelectorAll('.job-card').forEach(c => c.classList.remove('selected'));
-      const card = document.getElementById(`card-job-${key}`);
-      if (card) card.classList.add('selected');
-    }
-
-    // File Upload Handler (FileReader API)
-    function handleFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        document.getElementById('resumeInput').value = e.target.result;
-        document.getElementById('resumeMeta').innerText = `Uploaded File: ${file.name} (${Math.round(file.size / 1024)} KB)`;
-        document.querySelectorAll('.btn-sample').forEach(b => b.classList.remove('active'));
-      };
-      reader.readAsText(file);
-    }
-
-    // Drag and Drop
-    const dropZone = document.getElementById('dropZone');
-    ['dragenter', 'dragover'].forEach(eventName => {
-      dropZone.addEventListener(eventName, (e) => { e.preventDefault(); dropZone.classList.add('dragover'); }, false);
-    });
-    ['dragleave', 'drop'].forEach(eventName => {
-      dropZone.addEventListener(eventName, (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); }, false);
-    });
-    dropZone.addEventListener('drop', (e) => {
-      const files = e.dataTransfer.files;
-      if (files.length > 0) {
-        document.getElementById('resumeFileInput').files = files;
-        handleFileUpload({ target: { files: files } });
-      }
-    });
-
-    async function checkBackendHealth() {
-      const dot = document.getElementById('serverDot');
-      const text = document.getElementById('serverStatusText');
-      try {
-        const resp = await fetch(`${API_URL}/api/health`, { method: 'GET', cache: 'no-cache' });
-        if (resp.ok) {
-          dot.className = "dot online";
-          text.innerText = `C++ Backend Online (Port 8080)`;
-          return;
-        }
-      } catch (e) {}
-      dot.className = "dot offline";
-      text.innerText = `C++ Offline (Click start_server.bat)`;
-    }
-
-    async function performAnalysis() {
-      const resText = document.getElementById('resumeInput').value.trim();
-      const jobText = PREDEFINED_JOBS[activeJobKey];
-
-      if (!resText) {
-        alert("Please upload a resume or select one of the sample resumes!");
-        return;
-      }
-
-      const btn = document.getElementById('analyzeBtn');
-      btn.innerText = "⏳ Processing with C++ Engine...";
-      btn.disabled = true;
-
-      // 1. Send to native C++ HTTP backend
-      try {
-        const resp = await fetch(`${API_URL}/api/analyze`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ resume: resText, job: jobText })
-        });
-
-        if (resp.ok) {
-          const result = await resp.json();
-          renderResults(result, true);
-          btn.innerText = "⚡ Run C++ Matching & Skill Gap Analysis";
-          btn.disabled = false;
-          return;
-        }
-      } catch (err) {
-        console.warn("C++ server unreachable. Using embedded engine fallback.", err);
-      }
-
-      // 2. Embedded fallback if server not started yet
-      fallbackClientAnalysis(resText, jobText);
-      btn.innerText = "⚡ Run C++ Matching & Skill Gap Analysis";
-      btn.disabled = false;
-    }
-
-    function renderResults(result, isNativeCpp) {
-      document.getElementById('resultsSection').style.display = 'block';
-
-      const score = Math.round(result.weightedScore || 0);
-      document.getElementById('scoreNum').innerText = `${score}%`;
-      document.getElementById('scoreCircle').style.setProperty('--pct', score);
-
-      document.getElementById('resultCandidateName').innerText = `Candidate: ${result.candidateName || 'Candidate'}`;
-      document.getElementById('resultRoleCompany').innerText = `${result.jobTitle || 'Role'} (${result.company || 'Company'})`;
-
-      const fitBadge = document.getElementById('resultFitStatus');
-      fitBadge.innerText = result.fitStatus;
-      if (score >= 75) fitBadge.className = "fit-status-badge fit-high";
-      else if (score >= 50) fitBadge.className = "fit-status-badge fit-med";
-      else fitBadge.className = "fit-status-badge fit-low";
-
-      document.getElementById('engineSourceText').innerText = isNativeCpp 
-        ? "🟢 Calculated directly by Native C++ Engine (careersync.exe)"
-        : "⚠️ Preview mode. Double-click start_server.bat to enable the C++ Server!";
-
-      document.getElementById('matchedCount').innerText = (result.matchedSkills || []).length;
-      document.getElementById('gapCount').innerText = (result.missingSkills || []).length;
-      document.getElementById('extraCount').innerText = (result.extraSkills || []).length;
-
-      const mBadges = document.getElementById('matchedBadges');
-      mBadges.innerHTML = (result.matchedSkills && result.matchedSkills.length)
-        ? result.matchedSkills.map(s => `<span class="skill-tag tag-matched">✓ ${s.name}</span>`).join('')
-        : '<span style="color:#94a3b8; font-size:13px;">No direct required skill matches detected.</span>';
-
-      const gBadges = document.getElementById('gapBadges');
-      gBadges.innerHTML = (result.missingSkills && result.missingSkills.length)
-        ? result.missingSkills.map(s => `<span class="skill-tag tag-gap">✗ ${s.name} ${s.priority ? '['+s.priority+']' : ''}</span>`).join('')
-        : '<span style="color:#10b981; font-size:13px; font-weight:600;">Outstanding! All target skills matched!</span>';
-
-      const eBadges = document.getElementById('extraBadges');
-      eBadges.innerHTML = (result.extraSkills && result.extraSkills.length)
-        ? result.extraSkills.map(s => `<span class="skill-tag tag-extra">+ ${s}</span>`).join('')
-        : '<span style="color:#94a3b8; font-size:13px;">No additional distinct skills.</span>';
-
-      const catList = document.getElementById('categoryList');
-      if (result.categories && result.categories.length) {
-        catList.innerHTML = result.categories.map(c => `
-          <div class="bar-item">
-            <div class="bar-label">
-              <span>${c.name}</span>
-              <span>${c.matched}/${c.total} (${c.pct}%)</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-progress" style="width: ${c.pct}%;"></div>
-            </div>
-          </div>
-        `).join('');
-      } else {
-        catList.innerHTML = '<span style="color:#94a3b8; font-size:13px;">No category breakdown available.</span>';
-      }
-
-      const adviceList = document.getElementById('adviceList');
-      adviceList.innerHTML = (result.recommendations || []).map((sug, i) => `
-        <div class="advice-card ${i === 0 && (result.missingSkills||[]).length ? 'critical' : ''}">${sug}</div>
-      `).join('');
-
-      document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function fallbackClientAnalysis(resText, jobText) {
-      const SKILLS = ["C++", "C", "Python", "SQL", "Git", "Linux", "Data Structures & Algorithms", "Object-Oriented Programming", "Operating Systems", "DBMS", "Docker", "CMake", "Qt", "React", "Node.js", "PostgreSQL", "MongoDB", "REST APIs", "AWS"];
-      const lowerRes = resText.toLowerCase();
-      const lowerJob = jobText.toLowerCase();
-
-      const resSkills = SKILLS.filter(s => lowerRes.includes(s.toLowerCase()));
-      const jobSkills = SKILLS.filter(s => lowerJob.includes(s.toLowerCase()));
-
-      const matched = jobSkills.filter(s => resSkills.includes(s)).map(s => ({ name: s, weight: 1.0 }));
-      const missing = jobSkills.filter(s => !resSkills.includes(s)).map(s => ({ name: s, weight: 1.0, priority: "MUST-HAVE" }));
-      const extra = resSkills.filter(s => !jobSkills.includes(s));
-
-      const pct = jobSkills.length > 0 ? Math.round((matched.length / jobSkills.length) * 100) : 0;
-      const status = pct >= 75 ? "High Match (Ready to Apply)" : (pct >= 50 ? "Moderate Fit" : "Needs Development");
-
-      renderResults({
-        candidateName: resText.split('\n')[0].trim() || "Candidate",
-        jobTitle: activeJobKey === 'cpp' ? "Junior C++ Systems & Software Engineer" : activeJobKey === 'web' ? "Full-Stack Web Development Intern" : "Associate Data Analyst & Engineering Intern",
-        company: activeJobKey === 'cpp' ? "TechNova Systems" : activeJobKey === 'web' ? "NovaCloud Digital" : "InsightMetrics Analytics",
-        weightedScore: pct,
-        fitStatus: status,
-        matchedSkills: matched,
-        missingSkills: missing,
-        extraSkills: extra,
-        categories: [{ name: "Core Requirements", matched: matched.length, total: jobSkills.length, pct: pct }],
-        recommendations: [
-          missing.length ? `Priority Skill Gap: The target role requires ${missing.map(m=>m.name).join(', ')}. Include coursework or projects in these areas.` : "Great job! All core requirements detected.",
-          "Tip: Double-click start_server.bat in Desktop\\C++ pbl to launch the native C++ backend engine for weighted priority scoring!"
-        ]
-      }, false);
-    }
-
-    window.onload = function() {
-      selectSampleResume('cpp');
-      selectJobRole('cpp');
-      checkBackendHealth();
-      setInterval(checkBackendHealth, 3000);
-    };
-  </script>
 </body>
 </html>
