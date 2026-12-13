@@ -1,0 +1,9 @@
+Job Title: Associate Data Analyst & Engineering Intern
+Company: InsightMetrics Analytics
+
+Requirements:
+- Strong command of Python and SQL.
+- Deep understanding of Database Management Systems (DBMS) and MySQL or PostgreSQL.
+- Experience working with REST APIs and JSON data pipelines.
+- Good problem solving skills with Data Structures & Algorithms.
+- Bonus: Linux shell scripting, Docker, and Git.

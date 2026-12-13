@@ -1,0 +1,12 @@
+Rohan Iyer
+Email: rohan.iyer@example.com | Hyderabad, India
+GitHub: github.com/rohan-data
+
+SUMMARY
+Data Analyst & Engineering student with strong command of Python, SQL, and Relational Database Systems.
+
+TECHNICAL SKILLS
+- Languages: Python, SQL, C++
+- Databases: PostgreSQL, MySQL, SQLite, MongoDB
+- Fundamentals: Database Management Systems (DBMS), Data Structures & Algorithms, Object-Oriented Programming
+- Tools: Git, Linux, Postman, Docker, REST APIs, JSON

@@ -1,0 +1,12 @@
+Ananya Verma
+Email: ananya.v@example.com | New Delhi, India
+GitHub: github.com/ananya-web
+
+SUMMARY
+Motivated Full-Stack Web Developer experienced in modern JavaScript, TypeScript, React, Node.js, and MongoDB.
+
+TECHNICAL SKILLS
+- Frontend: JavaScript, TypeScript, React, HTML, CSS
+- Backend: Node.js, Express.js, REST APIs, JSON
+- Databases: MongoDB, PostgreSQL, SQLite
+- Tools & DevOps: Git, GitHub, Docker, Postman, AWS

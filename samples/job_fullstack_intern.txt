@@ -1,0 +1,9 @@
+Job Title: Full-Stack Web Development Intern
+Company: NovaCloud Digital
+
+Requirements:
+- Strong foundations in JavaScript, TypeScript, HTML, and CSS.
+- Hands-on experience with React and Node.js.
+- Database knowledge with MongoDB or PostgreSQL.
+- Experience with REST APIs and Git version control.
+- Bonus: Docker containerization and AWS exposure.

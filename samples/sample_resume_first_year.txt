@@ -1,0 +1,12 @@
+Aditya Patil
+Email: aditya.patil@example.com | Pune, India
+GitHub: github.com/aditya-fresher
+
+SUMMARY
+First-year Computer Science undergraduate student with basic foundations in C programming, introductory C++, HTML, and problem-solving concepts.
+
+TECHNICAL SKILLS
+- Programming: C, C++ (Basics)
+- Web: HTML, CSS
+- Fundamentals: Basic Data Structures, Logic Building
+- Tools: Git, Windows Command Line

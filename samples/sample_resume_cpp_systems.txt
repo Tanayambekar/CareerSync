@@ -1,0 +1,17 @@
+Aarav Sharma
+Email: aarav.sharma@example.com | Bengaluru, India
+GitHub: github.com/aarav-cpp
+
+SUMMARY
+Pre-final year Computer Science Engineering student specializing in high-performance systems programming, modern C++ (C++11/C++14), and low-latency algorithms.
+
+TECHNICAL SKILLS
+- Programming Languages: C++, C, Python, SQL
+- Core Fundamentals: Data Structures & Algorithms, Object-Oriented Programming (OOP), Operating Systems, DBMS
+- Systems & Tools: Linux, Git, GitHub, CMake, Docker, Postman, SQLite
+- Concepts: Multithreading, Concurrency, Socket Programming, REST APIs
+
+PROJECTS
+1. In-Memory Distributed Cache (C++, Linux, Mutex Locks):
+- High-performance key-value cache engine supporting LRU eviction.
+- Benchmarked with CMake; handled 40,000+ ops/sec.

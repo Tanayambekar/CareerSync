@@ -1,0 +1,13 @@
+Job Title: Junior C++ Systems & Software Engineer
+Company: TechNova Systems
+
+Must-Have Requirements:
+- Strong knowledge of C++ and Object-Oriented Programming (OOP).
+- Solid grounding in Data Structures & Algorithms (DSA) and Operating Systems.
+- Hands-on comfort with Linux command line and Git.
+- Working knowledge of DBMS and relational databases (SQL).
+
+Good to Have / Bonus Qualifications:
+- Experience with Docker containerization.
+- Knowledge of Qt framework or GUI application development.
+- Familiarity with CMake build systems.
