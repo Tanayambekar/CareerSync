@@ -10,6 +10,8 @@
 #include <cmath>
 #include <cstring>
 #include <cstdlib>
+#include <cstdio>
+#include <cstdint>
 
 #ifdef _WIN32
 #pragma comment(lib, "ws2_32.lib")
@@ -329,9 +331,11 @@ std::string HttpServer::buildHtmlPage(const std::string& activeSample,
                                       const std::string& resumeText,
                                       const std::string& resumeMeta,
                                       const MatchResult* result,
-                                      const std::string& errorMessage) const {
+                                      const std::string& errorMessage,
+                                      const WebSearchPageState& webState) const {
     std::string jobKey = (activeJobKey == "web" || activeJobKey == "data") ? activeJobKey : "cpp";
     std::string metaText = resumeMeta.empty() ? "Custom Resume" : resumeMeta;
+    bool useWebMode = (webState.jobSourceMode == "web" && !webState.webJobText.empty());
 
     std::stringstream html;
     html << "<!DOCTYPE html>\n"
@@ -473,6 +477,26 @@ std::string HttpServer::buildHtmlPage(const std::string& activeSample,
          << "    .req-badge { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; font-weight: 600; }\n"
          << "    .req-must { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }\n"
          << "    .req-bonus { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }\n\n"
+         << "    .web-search-box { background: #f8fafc; border: 1px solid var(--neutral-200); border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n"
+         << "    .web-search-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }\n"
+         << "    @media (max-width: 640px) { .web-search-grid { grid-template-columns: 1fr; } }\n"
+         << "    .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--neutral-700); margin-bottom: 5px; }\n"
+         << "    .text-input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--neutral-300); font-family: inherit; font-size: 13px; background: white; outline: none; }\n"
+         << "    .text-input:focus { border-color: var(--primary); }\n"
+         << "    .btn-web-search { width: 100%; background: linear-gradient(135deg, #0f766e, #0d9488); color: white; border: none; padding: 11px 16px; border-radius: 10px; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }\n"
+         << "    .btn-web-search:hover { opacity: 0.95; }\n"
+         << "    .affirmation-box { border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: 13px; line-height: 1.5; }\n"
+         << "    .affirmation-box.affirmed { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }\n"
+         << "    .affirmation-box.partial { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }\n"
+         << "    .affirmation-box.notfound { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }\n"
+         << "    .retrieved-card { background: white; border: 1px solid var(--neutral-200); border-radius: 10px; padding: 14px; margin-top: 10px; }\n"
+         << "    .req-bullets { margin: 8px 0 0 18px; font-size: 12.5px; color: var(--neutral-700); line-height: 1.5; max-height: 180px; overflow-y: auto; }\n"
+         << "    .req-bullets li { margin-bottom: 4px; }\n"
+         << "    .alt-role-btn { background: #f8fafc; border: 1px solid var(--neutral-300); border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--neutral-800); cursor: pointer; font-family: inherit; text-align: left; }\n"
+         << "    .alt-role-btn:hover { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }\n"
+         << "    .source-pill { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 7px; border-radius: 5px; background: #e2e8f0; color: #334155; margin: 2px 4px 2px 0; }\n"
+         << "    .mode-switch { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; font-size: 12.5px; font-weight: 700; color: var(--neutral-700); }\n"
+         << "    .mode-switch label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }\n\n"
          << "    .error-banner {\n"
          << "      background: var(--danger-light); color: #991b1b; border: 1px solid #fecaca;\n"
          << "      border-left: 4px solid var(--danger); padding: 14px 18px; border-radius: 10px;\n"
@@ -555,7 +579,10 @@ std::string HttpServer::buildHtmlPage(const std::string& activeSample,
          << "  <main>\n"
          << "    <form method=\"POST\" action=\"/analyze\" enctype=\"multipart/form-data\">\n"
          << "      <input type=\"hidden\" name=\"activeSample\" value=\"" << escapeHtml(activeSample) << "\">\n"
-         << "      <input type=\"hidden\" name=\"resumeMeta\" value=\"" << escapeHtml(metaText) << "\">\n\n";
+         << "      <input type=\"hidden\" name=\"resumeMeta\" value=\"" << escapeHtml(metaText) << "\">\n"
+         << "      <input type=\"hidden\" name=\"webJobTitle\" value=\"" << escapeHtml(webState.webJobTitle) << "\">\n"
+         << "      <input type=\"hidden\" name=\"webCompany\" value=\"" << escapeHtml(webState.webCompany) << "\">\n"
+         << "      <input type=\"hidden\" name=\"webJobText\" value=\"" << escapeHtml(webState.webJobText) << "\">\n\n";
 
     if (!errorMessage.empty()) {
         html << "      <div class=\"error-banner\">⚠️ " << escapeHtml(errorMessage) << "</div>\n\n";
@@ -589,13 +616,111 @@ std::string HttpServer::buildHtmlPage(const std::string& activeSample,
          << "          </div>\n"
          << "          <textarea id=\"resumeInput\" name=\"resumeText\" placeholder=\"Uploaded resume text or paste your resume here...\">" << escapeHtml(resumeText) << "</textarea>\n"
          << "        </div>\n\n"
-         << "        <!-- Right: Predefined Job Requirements (Locked) -->\n"
+         << "        <!-- Right: Target Job Profile (Live Web Search + Predefined Roles) -->\n"
          << "        <div class=\"panel\">\n"
          << "          <div class=\"panel-title\">\n"
          << "            <span>💼 Target Job Profile</span>\n"
-         << "            <span class=\"lock-pill\">🔒 Predefined Requirements</span>\n"
+         << "            <span class=\"lock-pill\">🌐 Live C++ Web Search + Presets</span>\n"
          << "          </div>\n"
-         << "          <div class=\"panel-subtitle\">Select the target internship or role. All skill requirements are standardized and locked.</div>\n\n"
+         << "          <div class=\"panel-subtitle\">Search live company job boards on the web in C++, or select a predefined role below.</div>\n\n"
+         << "          <div class=\"web-search-box\">\n"
+         << "            <div style=\"font-size:13px; font-weight:800; color:#0f766e; margin-bottom:8px;\">🌐 Search Live Web for Specific Job @ Company (C++)</div>\n"
+         << "            <div class=\"web-search-grid\">\n"
+         << "              <div>\n"
+         << "                <label class=\"field-label\" for=\"companyNameInput\">Specific Company Name</label>\n"
+         << "                <input type=\"text\" id=\"companyNameInput\" name=\"companyName\" class=\"text-input\" placeholder=\"e.g. Stripe, Cloudflare, OpenAI\" value=\"" << escapeHtml(webState.queryCompany) << "\">\n"
+         << "              </div>\n"
+         << "              <div>\n"
+         << "                <label class=\"field-label\" for=\"jobTitleInput\">Specific Job Title / Role</label>\n"
+         << "                <input type=\"text\" id=\"jobTitleInput\" name=\"jobTitle\" class=\"text-input\" placeholder=\"e.g. Software Engineer, C++ Engineer\" value=\"" << escapeHtml(webState.queryJobTitle) << "\">\n"
+         << "              </div>\n"
+         << "            </div>\n"
+         << "            <button type=\"submit\" name=\"action\" value=\"websearch\" class=\"btn-web-search\">🔍 Check Web &amp; Retrieve Job Requirements (C++)</button>\n";
+
+    if (webState.searchResult != nullptr) {
+        const WebJobSearchResult& sr = *webState.searchResult;
+        if (sr.affirmed) {
+            html << "            <div class=\"affirmation-box affirmed\">\n"
+                 << "              <strong>✅ Affirmation of Retrieval: Job Offer Confirmed on Web</strong><br>\n"
+                 << "              " << escapeHtml(sr.affirmationMessage) << "\n"
+                 << "            </div>\n"
+                 << "            <div class=\"retrieved-card\">\n"
+                 << "              <div class=\"job-card-header\">\n"
+                 << "                <span class=\"job-card-title\">" << escapeHtml(sr.bestMatch.title) << "</span>\n"
+                 << "                <span class=\"job-card-company\">" << escapeHtml(sr.bestMatch.company) << " (" << escapeHtml(sr.bestMatch.source) << ")</span>\n"
+                 << "              </div>\n";
+            if (!sr.bestMatch.location.empty()) {
+                html << "              <div style=\"font-size:12px; color:#64748b;\">Location: " << escapeHtml(sr.bestMatch.location) << "</div>\n";
+            }
+            if (!sr.bestMatch.url.empty()) {
+                html << "              <div style=\"margin:6px 0;\"><a href=\"" << escapeHtml(sr.bestMatch.url) << "\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"font-size:12px; font-weight:700; color:#2563eb;\">🔗 View Official Job Offer on Web ↗</a></div>\n";
+            }
+            html << "              <div style=\"font-size:12px; font-weight:700; margin-top:8px;\">Skills Needed (" << sr.bestMatch.extractedSkills.size() << "):</div>\n"
+                 << "              <div class=\"req-list\" style=\"margin-top:6px;\">\n";
+            for (const auto& sk : sr.bestMatch.extractedSkills) {
+                bool isMust = (sk.priority == RequirementPriority::MUST_HAVE);
+                html << "                <span class=\"req-badge " << (isMust ? "req-must" : "req-bonus") << "\">"
+                     << (isMust ? "Must: " : "Bonus: ") << escapeHtml(sk.canonicalName) << "</span>\n";
+            }
+            html << "              </div>\n"
+                 << "              <div style=\"font-size:12px; font-weight:700; margin-top:10px;\">Requirements Extracted:</div>\n";
+            if (sr.bestMatch.requirementLines.empty()) {
+                html << "              <div style=\"font-size:12px; color:#64748b; margin-top:4px;\">Review full description below.</div>\n";
+            } else {
+                html << "              <ul class=\"req-bullets\">\n";
+                for (const auto& line : sr.bestMatch.requirementLines) {
+                    html << "                <li>" << escapeHtml(line) << "</li>\n";
+                }
+                html << "              </ul>\n";
+            }
+            html << "              <details style=\"margin-top:8px;\"><summary style=\"font-size:11.5px; font-weight:700; color:#2563eb; cursor:pointer;\">View Full Retrieved Job Description</summary>"
+                 << "<pre style=\"white-space:pre-wrap; font-family:inherit; font-size:12px; color:#334155; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px; margin-top:6px; max-height:200px; overflow-y:auto;\">"
+                 << escapeHtml(sr.bestMatch.cleanDescription) << "</pre></details>\n"
+                 << "            </div>\n";
+        } else {
+            bool isPartial = (sr.status == "COMPANY_FOUND_ROLE_NOT_MATCHED");
+            html << "            <div class=\"affirmation-box " << (isPartial ? "partial" : "notfound") << "\">\n"
+                 << "              <strong>" << (isPartial ? "⚠️ Company Found Online, Exact Role Not Listed" : "❌ Job Offer Not Found") << "</strong><br>\n"
+                 << "              " << escapeHtml(sr.affirmationMessage) << "\n"
+                 << "            </div>\n";
+            if (!sr.alternativeMatches.empty()) {
+                html << "            <div class=\"retrieved-card\">\n"
+                     << "              <div style=\"font-size:12px; font-weight:700; margin-bottom:6px;\">Open Offers Found at " << escapeHtml(sr.queriedCompany) << " (Click to Select):</div>\n"
+                     << "              <div style=\"display:flex; flex-direction:column; gap:6px;\">\n";
+                for (size_t i = 0; i < sr.alternativeMatches.size(); ++i) {
+                    const auto& alt = sr.alternativeMatches[i];
+                    html << "                <input type=\"hidden\" name=\"altTitle_" << i << "\" value=\"" << escapeHtml(alt.title) << "\">\n"
+                         << "                <input type=\"hidden\" name=\"altCompany_" << i << "\" value=\"" << escapeHtml(alt.company) << "\">\n"
+                         << "                <input type=\"hidden\" name=\"altText_" << i << "\" value=\"" << escapeHtml(alt.cleanDescription) << "\">\n"
+                         << "                <button type=\"submit\" name=\"selectWebAlt\" value=\"" << i << "\" class=\"alt-role-btn\">"
+                         << escapeHtml(alt.title) << " (" << escapeHtml(alt.source) << ")</button>\n";
+                }
+                html << "              </div>\n"
+                     << "            </div>\n";
+            }
+        }
+        if (!sr.sourceLogs.empty()) {
+            html << "            <details style=\"margin-top:8px;\"><summary style=\"font-size:11.5px; font-weight:700; color:#64748b; cursor:pointer;\">Web Sources Checked (" << sr.sourceLogs.size() << ")</summary><div style=\"margin-top:5px;\">\n";
+            for (const auto& l : sr.sourceLogs) {
+                html << "              <span class=\"source-pill\">" << escapeHtml(l.sourceName) << " &bull; HTTP " << l.httpStatus << "</span>\n";
+            }
+            html << "            </div></details>\n";
+        }
+    } else if (!webState.webJobText.empty()) {
+        JobDescription webJd;
+        webJd.loadFromText(webState.webJobText, webState.webJobTitle, webState.webCompany);
+        webJd.extractRequirements(skillDb);
+        html << "            <div class=\"affirmation-box affirmed\">\n"
+             << "              <strong>✅ Active Web Job Loaded:</strong> " << escapeHtml(webState.webJobTitle) << " @ " << escapeHtml(webState.webCompany) << "\n"
+             << "            </div>\n";
+    }
+
+    html << "          </div>\n\n"
+         << "          <div class=\"mode-switch\">\n"
+         << "            <span>Analyze Resume Against:</span>\n"
+         << "            <label><input type=\"radio\" name=\"jobSourceMode\" value=\"web\"" << (useWebMode ? " checked" : "") << "> Retrieved Web Job</label>\n"
+         << "            <label><input type=\"radio\" name=\"jobSourceMode\" value=\"preset\"" << (!useWebMode ? " checked" : "") << "> Predefined Role Below</label>\n"
+         << "          </div>\n\n"
          << "          <div class=\"job-cards\">\n";
 
     struct JobCardMeta {
@@ -810,13 +935,21 @@ std::string HttpServer::unescapeJsonString(const std::string& s) {
 
 std::string HttpServer::escapeJsonString(const std::string& s) {
     std::string out;
-    for (char c : s) {
+    out.reserve(s.size() + 16);
+    for (unsigned char c : s) {
         if (c == '"') out += "\\\"";
         else if (c == '\\') out += "\\\\";
         else if (c == '\n') out += "\\n";
         else if (c == '\r') out += "\\r";
         else if (c == '\t') out += "\\t";
-        else out += c;
+        else if (c == '\b') out += "\\b";
+        else if (c == '\f') out += "\\f";
+        else if (c < 0x20) {
+            char buf[8];
+            std::snprintf(buf, sizeof(buf), "\\u%04x", static_cast<unsigned int>(c));
+            out += buf;
+        }
+        else out += static_cast<char>(c);
     }
     return out;
 }
@@ -834,7 +967,11 @@ std::string HttpServer::extractJsonField(const std::string& json, const std::str
 
     size_t quoteEnd = quoteStart + 1;
     while (quoteEnd < json.length()) {
-        if (json[quoteEnd] == '"' && json[quoteEnd - 1] != '\\') {
+        if (json[quoteEnd] == '\\') {
+            quoteEnd += 2;
+            continue;
+        }
+        if (json[quoteEnd] == '"') {
             break;
         }
         quoteEnd++;
@@ -844,6 +981,40 @@ std::string HttpServer::extractJsonField(const std::string& json, const std::str
 
     std::string val = json.substr(quoteStart + 1, quoteEnd - quoteStart - 1);
     return unescapeJsonString(val);
+}
+
+std::string HttpServer::buildWebPostingJson(const WebJobPosting& p) {
+    std::stringstream ss;
+    ss << "{\n";
+    ss << "    \"title\": \"" << escapeJsonString(p.title) << "\",\n";
+    ss << "    \"company\": \"" << escapeJsonString(p.company) << "\",\n";
+    ss << "    \"location\": \"" << escapeJsonString(p.location) << "\",\n";
+    ss << "    \"source\": \"" << escapeJsonString(p.source) << "\",\n";
+    ss << "    \"url\": \"" << escapeJsonString(p.url) << "\",\n";
+    ss << "    \"postedDate\": \"" << escapeJsonString(p.postedDate) << "\",\n";
+    ss << "    \"titleMatchScore\": " << std::fixed << std::setprecision(2) << p.titleMatchScore << ",\n";
+    ss << "    \"cleanDescription\": \"" << escapeJsonString(p.cleanDescription) << "\",\n";
+    ss << "    \"requirementLines\": [";
+    for (size_t i = 0; i < p.requirementLines.size(); ++i) {
+        ss << "\"" << escapeJsonString(p.requirementLines[i]) << "\"";
+        if (i + 1 < p.requirementLines.size()) ss << ", ";
+    }
+    ss << "],\n";
+    ss << "    \"requiredSkills\": [";
+    for (size_t i = 0; i < p.extractedSkills.size(); ++i) {
+        const auto& sk = p.extractedSkills[i];
+        std::string pStr = (sk.priority == RequirementPriority::MUST_HAVE) ? "MUST-HAVE" :
+                           (sk.priority == RequirementPriority::GOOD_TO_HAVE) ? "GOOD-TO-HAVE" : "OPTIONAL";
+        std::string catName = skillDb.getCategoryName(skillDb.getCategory(sk.canonicalName));
+        ss << "{\"name\":\"" << escapeJsonString(sk.canonicalName) << "\","
+           << "\"priority\":\"" << pStr << "\","
+           << "\"weight\":" << std::fixed << std::setprecision(2) << sk.weight << ","
+           << "\"category\":\"" << escapeJsonString(catName) << "\"}";
+        if (i + 1 < p.extractedSkills.size()) ss << ", ";
+    }
+    ss << "]\n";
+    ss << "  }";
+    return ss.str();
 }
 
 std::string HttpServer::buildAnalysisJsonResponse(const MatchResult& result) {
@@ -971,17 +1142,78 @@ std::string HttpServer::processRequest(const std::string& requestStr) {
         if (path == "/api/analyze") {
             std::string resumeText = extractJsonField(body, "resume");
             std::string jobText = extractJsonField(body, "job");
+            std::string jobTitle = extractJsonField(body, "jobTitle");
+            std::string company = extractJsonField(body, "company");
 
             ResumeReader resume;
             resume.loadFromText(resumeText);
             resume.extractSkills(skillDb);
 
             JobDescription job;
-            job.loadFromText(jobText);
+            if (!jobTitle.empty() && !company.empty()) {
+                job.loadFromText(jobText, jobTitle, company);
+            } else {
+                job.loadFromText(jobText);
+            }
             job.extractRequirements(skillDb);
 
             MatchResult result = engine.analyze(resume, job, skillDb);
             return buildHttpResponse("200 OK", "application/json", buildAnalysisJsonResponse(result));
+        }
+
+        if (path == "/api/search-job") {
+            std::string company = extractJsonField(body, "company");
+            std::string jobTitle = extractJsonField(body, "jobTitle");
+            std::string resumeText = extractJsonField(body, "resume");
+
+            WebJobSearchResult searchRes = webSearcher.searchJob(company, jobTitle, skillDb);
+
+            MatchResult matchRes;
+            const MatchResult* matchPtr = nullptr;
+            if (searchRes.affirmed && !resumeText.empty()) {
+                ResumeReader resume;
+                resume.loadFromText(resumeText);
+                resume.extractSkills(skillDb);
+
+                JobDescription job;
+                job.loadFromText(searchRes.bestMatch.cleanDescription,
+                                 searchRes.bestMatch.title,
+                                 searchRes.bestMatch.company);
+                job.extractRequirements(skillDb);
+
+                matchRes = engine.analyze(resume, job, skillDb);
+                matchPtr = &matchRes;
+            }
+
+            std::stringstream ss;
+            ss << "{\n"
+               << "  \"success\": " << (searchRes.success ? "true" : "false") << ",\n"
+               << "  \"affirmed\": " << (searchRes.affirmed ? "true" : "false") << ",\n"
+               << "  \"status\": \"" << escapeJsonString(searchRes.status) << "\",\n"
+               << "  \"affirmationMessage\": \"" << escapeJsonString(searchRes.affirmationMessage) << "\",\n"
+               << "  \"queriedCompany\": \"" << escapeJsonString(searchRes.queriedCompany) << "\",\n"
+               << "  \"queriedJobTitle\": \"" << escapeJsonString(searchRes.queriedJobTitle) << "\",\n"
+               << "  \"matchedJob\": " << (searchRes.affirmed ? buildWebPostingJson(searchRes.bestMatch) : "null") << ",\n"
+               << "  \"alternativeMatches\": [";
+            for (size_t i = 0; i < searchRes.alternativeMatches.size(); ++i) {
+                ss << buildWebPostingJson(searchRes.alternativeMatches[i]);
+                if (i + 1 < searchRes.alternativeMatches.size()) ss << ", ";
+            }
+            ss << "],\n"
+               << "  \"sourceLogs\": [";
+            for (size_t i = 0; i < searchRes.sourceLogs.size(); ++i) {
+                const auto& l = searchRes.sourceLogs[i];
+                ss << "{\"sourceName\":\"" << escapeJsonString(l.sourceName) << "\","
+                   << "\"httpStatus\":" << l.httpStatus << ","
+                   << "\"totalJobsAtCompany\":" << l.totalJobsAtCompany << ","
+                   << "\"reachable\":" << (l.reachable ? "true" : "false") << ","
+                   << "\"note\":\"" << escapeJsonString(l.note) << "\"}";
+                if (i + 1 < searchRes.sourceLogs.size()) ss << ", ";
+            }
+            ss << "],\n"
+               << "  \"matchAnalysis\": " << (matchPtr ? buildAnalysisJsonResponse(*matchPtr) : "null") << "\n"
+               << "}";
+            return buildHttpResponse("200 OK", "application/json", ss.str());
         }
 
         if (path == "/" || path == "/index.html" || path == "/analyze") {
@@ -1005,8 +1237,56 @@ std::string HttpServer::processRequest(const std::string& requestStr) {
             std::string resumeMeta = fields.count("resumeMeta") ? trimCopy(fields["resumeMeta"].content) : "Custom Resume";
             std::string resumeText = fields.count("resumeText") ? sanitizeUploadedText(fields["resumeText"].content) : "";
 
+            WebSearchPageState webState;
+            webState.queryCompany = fields.count("companyName") ? trimCopy(fields["companyName"].content) : "";
+            webState.queryJobTitle = fields.count("jobTitle") ? trimCopy(fields["jobTitle"].content) : "";
+            webState.jobSourceMode = fields.count("jobSourceMode") ? trimCopy(fields["jobSourceMode"].content) : "preset";
+            webState.webJobTitle = fields.count("webJobTitle") ? trimCopy(fields["webJobTitle"].content) : "";
+            webState.webCompany = fields.count("webCompany") ? trimCopy(fields["webCompany"].content) : "";
+            webState.webJobText = fields.count("webJobText") ? sanitizeUploadedText(fields["webJobText"].content) : "";
+
             std::string requestedSample = fields.count("sample") ? trimCopy(fields["sample"].content) : "";
+            std::string selectWebAlt = fields.count("selectWebAlt") ? trimCopy(fields["selectWebAlt"].content) : "";
             std::string action = fields.count("action") ? trimCopy(fields["action"].content) : "analyze";
+
+            // 0a. Live web job search triggered
+            if (action == "websearch") {
+                if (webState.queryCompany.empty() || webState.queryJobTitle.empty()) {
+                    std::string html = buildHtmlPage(activeSample, jobKey, resumeText, resumeMeta, nullptr,
+                                                     "Please enter both a Specific Company Name and a Specific Job Title to search the web.",
+                                                     webState);
+                    return buildHttpResponse("200 OK", "text/html; charset=utf-8", html);
+                }
+                WebJobSearchResult sr = webSearcher.searchJob(webState.queryCompany, webState.queryJobTitle, skillDb);
+                webState.searchResult = &sr;
+                if (sr.affirmed) {
+                    webState.jobSourceMode = "web";
+                    webState.webJobTitle = sr.bestMatch.title;
+                    webState.webCompany = sr.bestMatch.company;
+                    webState.webJobText = sr.bestMatch.cleanDescription;
+                } else {
+                    webState.webJobTitle.clear();
+                    webState.webCompany.clear();
+                    webState.webJobText.clear();
+                }
+                std::string html = buildHtmlPage(activeSample, jobKey, resumeText, resumeMeta, nullptr, "", webState);
+                return buildHttpResponse("200 OK", "text/html; charset=utf-8", html);
+            }
+
+            // 0b. Alternative open role clicked from web search results
+            if (!selectWebAlt.empty()) {
+                std::string tKey = "altTitle_" + selectWebAlt;
+                std::string cKey = "altCompany_" + selectWebAlt;
+                std::string dKey = "altText_" + selectWebAlt;
+                if (fields.count(tKey) && fields.count(dKey)) {
+                    webState.jobSourceMode = "web";
+                    webState.webJobTitle = trimCopy(fields[tKey].content);
+                    webState.webCompany = fields.count(cKey) ? trimCopy(fields[cKey].content) : webState.queryCompany;
+                    webState.webJobText = sanitizeUploadedText(fields[dKey].content);
+                }
+                std::string html = buildHtmlPage(activeSample, jobKey, resumeText, resumeMeta, nullptr, "", webState);
+                return buildHttpResponse("200 OK", "text/html; charset=utf-8", html);
+            }
 
             // 1. Sample resume button clicked
             if (!requestedSample.empty()) {
@@ -1016,7 +1296,7 @@ std::string HttpServer::processRequest(const std::string& requestStr) {
                 std::string html = buildHtmlPage(requestedSample, jobKey,
                                                  getSampleResume(requestedSample),
                                                  getSampleResumeMeta(requestedSample),
-                                                 nullptr, "");
+                                                 nullptr, "", webState);
                 return buildHttpResponse("200 OK", "text/html; charset=utf-8", html);
             }
 
@@ -1038,13 +1318,13 @@ std::string HttpServer::processRequest(const std::string& requestStr) {
                     std::string errMsg = uploadedFilename.empty()
                         ? "Please choose a resume file first before clicking Load Selected File."
                         : "The selected file \"" + uploadedFilename + "\" is empty or unreadable as text.";
-                    std::string html = buildHtmlPage(activeSample, jobKey, resumeText, resumeMeta, nullptr, errMsg);
+                    std::string html = buildHtmlPage(activeSample, jobKey, resumeText, resumeMeta, nullptr, errMsg, webState);
                     return buildHttpResponse("200 OK", "text/html; charset=utf-8", html);
                 }
 
                 long kb = static_cast<long>((uploadedContent.size() + 512) / 1024);
                 std::string newMeta = "Uploaded File: " + uploadedFilename + " (" + std::to_string(kb) + " KB)";
-                std::string html = buildHtmlPage("", jobKey, uploadedContent, newMeta, nullptr, "");
+                std::string html = buildHtmlPage("", jobKey, uploadedContent, newMeta, nullptr, "", webState);
                 return buildHttpResponse("200 OK", "text/html; charset=utf-8", html);
             }
 
@@ -1061,7 +1341,8 @@ std::string HttpServer::processRequest(const std::string& requestStr) {
 
             if (trimCopy(resumeText).empty()) {
                 std::string html = buildHtmlPage(activeSample, jobKey, resumeText, resumeMeta, nullptr,
-                                                 "Please upload a resume, paste resume text, or select one of the sample resumes!");
+                                                 "Please upload a resume, paste resume text, or select one of the sample resumes!",
+                                                 webState);
                 return buildHttpResponse("200 OK", "text/html; charset=utf-8", html);
             }
 
@@ -1070,11 +1351,15 @@ std::string HttpServer::processRequest(const std::string& requestStr) {
             resume.extractSkills(skillDb);
 
             JobDescription job;
-            job.loadFromText(getPredefinedJob(jobKey));
+            if (webState.jobSourceMode == "web" && !webState.webJobText.empty()) {
+                job.loadFromText(webState.webJobText, webState.webJobTitle, webState.webCompany);
+            } else {
+                job.loadFromText(getPredefinedJob(jobKey));
+            }
             job.extractRequirements(skillDb);
 
             MatchResult result = engine.analyze(resume, job, skillDb);
-            std::string html = buildHtmlPage(activeSample, jobKey, resumeText, resumeMeta, &result, "");
+            std::string html = buildHtmlPage(activeSample, jobKey, resumeText, resumeMeta, &result, "", webState);
             return buildHttpResponse("200 OK", "text/html; charset=utf-8", html);
         }
     }

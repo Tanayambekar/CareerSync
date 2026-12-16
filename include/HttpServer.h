@@ -19,11 +19,22 @@ using SocketType = int;
 
 #include "SkillDatabase.h"
 #include "MatchingEngine.h"
+#include "WebJobSearcher.h"
 
 struct FormPart {
     std::string name;
     std::string filename;
     std::string content;
+};
+
+struct WebSearchPageState {
+    std::string queryCompany;
+    std::string queryJobTitle;
+    std::string jobSourceMode = "preset"; // "web" or "preset"
+    std::string webJobTitle;
+    std::string webCompany;
+    std::string webJobText;
+    const WebJobSearchResult* searchResult = nullptr;
 };
 
 class HttpServer {
@@ -41,6 +52,7 @@ private:
     
     SkillDatabase skillDb;
     MatchingEngine engine;
+    WebJobSearcher webSearcher;
 
     void handleClient(SocketType clientSocket);
     std::string processRequest(const std::string& requestStr);
@@ -59,6 +71,8 @@ private:
     std::string unescapeJsonString(const std::string& s);
     std::string escapeJsonString(const std::string& s);
     std::string buildAnalysisJsonResponse(const MatchResult& result);
+    std::string buildWebPostingJson(const WebJobPosting& p);
+    std::string buildWebSearchJsonResponse(const WebJobSearchResult& searchRes, const MatchResult* optionalMatch);
 
     // Pure C++ Server-Side HTML Rendering (Zero JavaScript)
     static std::string escapeHtml(const std::string& s);
@@ -70,7 +84,8 @@ private:
                               const std::string& resumeText,
                               const std::string& resumeMeta,
                               const MatchResult* result,
-                              const std::string& errorMessage) const;
+                              const std::string& errorMessage,
+                              const WebSearchPageState& webState = WebSearchPageState()) const;
 };
 
 #endif // HTTP_SERVER_H
