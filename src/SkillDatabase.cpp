@@ -40,20 +40,29 @@ void SkillDatabase::loadDefaultSkills() {
     registerSkillInternal({"Rust", SkillCategory::PROGRAMMING_LANGUAGE, {"rustlang"}, 0.9});
     registerSkillInternal({"SQL", SkillCategory::PROGRAMMING_LANGUAGE, {"structured query language"}, 1.0});
     registerSkillInternal({"HTML", SkillCategory::PROGRAMMING_LANGUAGE, {"html5"}, 0.7});
-    registerSkillInternal({"CSS", SkillCategory::PROGRAMMING_LANGUAGE, {"css3"}, 0.7});
+    registerSkillInternal({"CSS", SkillCategory::PROGRAMMING_LANGUAGE, {"css3", "tailwind", "tailwind css", "scss", "sass"}, 0.7});
     registerSkillInternal({"PHP", SkillCategory::PROGRAMMING_LANGUAGE, {"php7", "php8"}, 0.8});
+    registerSkillInternal({"Scala", SkillCategory::PROGRAMMING_LANGUAGE, {"scala lang"}, 0.8});
+    registerSkillInternal({"Ruby", SkillCategory::PROGRAMMING_LANGUAGE, {"ruby on rails", "rails"}, 0.8});
+    registerSkillInternal({"Swift", SkillCategory::PROGRAMMING_LANGUAGE, {"swiftui", "ios"}, 0.8});
+    registerSkillInternal({"Kotlin", SkillCategory::PROGRAMMING_LANGUAGE, {"android kotlin"}, 0.8});
 
     // Frameworks & Libraries
     registerSkillInternal({"React", SkillCategory::FRAMEWORK_LIBRARY, {"reactjs", "react.js"}, 0.9});
+    registerSkillInternal({"Next.js", SkillCategory::FRAMEWORK_LIBRARY, {"nextjs"}, 0.8});
     registerSkillInternal({"Node.js", SkillCategory::FRAMEWORK_LIBRARY, {"nodejs", "node"}, 0.9});
     registerSkillInternal({"Express.js", SkillCategory::FRAMEWORK_LIBRARY, {"express", "expressjs"}, 0.8});
     registerSkillInternal({"Django", SkillCategory::FRAMEWORK_LIBRARY, {"django framework"}, 0.9});
     registerSkillInternal({"Flask", SkillCategory::FRAMEWORK_LIBRARY, {"flask python"}, 0.8});
+    registerSkillInternal({"FastAPI", SkillCategory::FRAMEWORK_LIBRARY, {"fast api"}, 0.8});
     registerSkillInternal({"Spring Boot", SkillCategory::FRAMEWORK_LIBRARY, {"spring", "springboot"}, 0.9});
     registerSkillInternal({"Qt", SkillCategory::FRAMEWORK_LIBRARY, {"qt5", "qt6", "qt widgets"}, 0.9});
     registerSkillInternal({".NET", SkillCategory::FRAMEWORK_LIBRARY, {"dotnet", ".net core", "asp.net"}, 0.9});
     registerSkillInternal({"Angular", SkillCategory::FRAMEWORK_LIBRARY, {"angularjs", "angular 2+"}, 0.9});
     registerSkillInternal({"Vue.js", SkillCategory::FRAMEWORK_LIBRARY, {"vue", "vuejs"}, 0.8});
+    registerSkillInternal({"PyTorch", SkillCategory::FRAMEWORK_LIBRARY, {"torch"}, 0.9});
+    registerSkillInternal({"TensorFlow", SkillCategory::FRAMEWORK_LIBRARY, {"tf", "keras"}, 0.9});
+    registerSkillInternal({"Apache Spark", SkillCategory::FRAMEWORK_LIBRARY, {"spark", "pyspark"}, 0.9});
 
     // Databases
     registerSkillInternal({"MySQL", SkillCategory::DATABASE, {"my sql"}, 0.9});
@@ -75,15 +84,22 @@ void SkillDatabase::loadDefaultSkills() {
     registerSkillInternal({"Computer Networks", SkillCategory::CS_FUNDAMENTALS, 
         {"cn", "networking", "tcp/ip", "http/https", "socket programming"}, 0.8});
     registerSkillInternal({"System Design", SkillCategory::CS_FUNDAMENTALS, 
-        {"distributed systems", "high level design", "low level design", "hld", "lld"}, 0.9});
+        {"distributed systems", "high level design", "low level design", "hld", "lld", "microservices"}, 0.9});
+    registerSkillInternal({"Machine Learning", SkillCategory::CS_FUNDAMENTALS,
+        {"ml", "deep learning", "nlp", "llm", "llms"}, 0.9});
+    registerSkillInternal({"Data Analysis", SkillCategory::CS_FUNDAMENTALS,
+        {"data analytics", "data pipelines", "etl", "analytics"}, 0.8});
 
     // Tools & DevOps
     registerSkillInternal({"Git", SkillCategory::DEVOPS_TOOLS, {"github", "gitlab", "version control", "git cli"}, 1.0});
     registerSkillInternal({"Docker", SkillCategory::DEVOPS_TOOLS, {"containerization", "containers", "dockerfile"}, 0.9});
     registerSkillInternal({"Kubernetes", SkillCategory::DEVOPS_TOOLS, {"k8s"}, 0.8});
+    registerSkillInternal({"Terraform", SkillCategory::DEVOPS_TOOLS, {"iac", "infrastructure as code"}, 0.8});
+    registerSkillInternal({"Kafka", SkillCategory::DEVOPS_TOOLS, {"apache kafka", "event streaming"}, 0.8});
     registerSkillInternal({"Linux", SkillCategory::DEVOPS_TOOLS, {"unix", "ubuntu", "bash", "shell scripting"}, 0.9});
     registerSkillInternal({"CI/CD", SkillCategory::DEVOPS_TOOLS, {"continuous integration", "jenkins", "github actions"}, 0.8});
     registerSkillInternal({"CMake", SkillCategory::DEVOPS_TOOLS, {"make", "cmake build"}, 0.8});
+    registerSkillInternal({"Unit Testing", SkillCategory::DEVOPS_TOOLS, {"pytest", "gtest", "jest", "automated testing", "tdd"}, 0.8});
     registerSkillInternal({"Postman", SkillCategory::DEVOPS_TOOLS, {"api testing", "rest api testing"}, 0.7});
 
     // Cloud Infrastructure
@@ -92,7 +108,8 @@ void SkillDatabase::loadDefaultSkills() {
     registerSkillInternal({"Google Cloud Platform", SkillCategory::CLOUD_INFRASTRUCTURE, {"gcp", "google cloud"}, 0.8});
 
     // Web & APIs
-    registerSkillInternal({"REST APIs", SkillCategory::WEB_TECHNOLOGY, {"rest", "restful api", "web services", "api development"}, 0.9});
+    registerSkillInternal({"REST APIs", SkillCategory::WEB_TECHNOLOGY, {"rest", "restful api", "web services", "api development", "apis"}, 0.9});
+    registerSkillInternal({"gRPC", SkillCategory::WEB_TECHNOLOGY, {"protobuf", "protocol buffers"}, 0.8});
     registerSkillInternal({"GraphQL", SkillCategory::WEB_TECHNOLOGY, {"graphql api"}, 0.8});
     registerSkillInternal({"JSON", SkillCategory::WEB_TECHNOLOGY, {"json serialization"}, 0.7});
 
