@@ -1246,12 +1246,39 @@ void WebJobSearcher::searchArbeitnow(const std::string& company, const std::stri
     logs.push_back(log);
 }
 
+bool WebJobSearcher::locationMatches(const std::string& postingLocation, const std::string& wanted) {
+    const std::string loc = toLowerAscii(trimAscii(postingLocation));
+    const std::string want = toLowerAscii(trimAscii(wanted));
+    if (want.empty()) return true;
+    if (loc.empty()) return false;
+    if (loc.find(want) != std::string::npos) return true;
+
+    // A country name should also match the main cities listed without the country
+    static const std::vector<std::pair<std::string, std::vector<std::string>>> regions = {
+        {"india", {"bengaluru", "bangalore", "hyderabad", "pune", "mumbai", "delhi", "gurgaon",
+                   "gurugram", "noida", "chennai", "kolkata", "ahmedabad", "kochi", "jaipur"}},
+        {"united states", {"usa", "u.s.", "new york", "san francisco", "seattle", "austin", "boston", "chicago"}},
+        {"usa", {"united states", "new york", "san francisco", "seattle", "austin", "boston", "chicago"}},
+        {"united kingdom", {"uk", "london", "manchester", "edinburgh"}},
+        {"uk", {"united kingdom", "london", "manchester", "edinburgh"}},
+    };
+    for (const auto& r : regions) {
+        if (want != r.first) continue;
+        for (const auto& city : r.second) {
+            if (loc.find(city) != std::string::npos) return true;
+        }
+    }
+    return false;
+}
+
 WebJobSearchResult WebJobSearcher::searchJob(const std::string& company,
                                              const std::string& jobTitle,
-                                             const SkillDatabase& skillDb) const {
+                                             const SkillDatabase& skillDb,
+                                             const std::string& location) const {
     WebJobSearchResult res;
     res.queriedCompany = trimAscii(company);
     res.queriedJobTitle = trimAscii(jobTitle);
+    res.queriedLocation = trimAscii(location);
 
     if (res.queriedCompany.empty() || res.queriedJobTitle.empty()) {
         res.success = false;
@@ -1311,6 +1338,23 @@ WebJobSearchResult WebJobSearcher::searchJob(const std::string& company,
         res.affirmationMessage = "No public job postings were found for '" + res.queriedCompany +
                                  "' across the queried ATS & public job APIs (Greenhouse, Lever, Ashby, SmartRecruiters, The Muse, Remotive, Arbeitnow).";
         return res;
+    }
+
+    // Location filter: keep only postings in the requested place
+    if (!res.queriedLocation.empty()) {
+        const size_t totalBefore = allCompanyJobs.size();
+        allCompanyJobs.erase(
+            std::remove_if(allCompanyJobs.begin(), allCompanyJobs.end(),
+                           [&](const WebJobPosting& p) { return !locationMatches(p.location, res.queriedLocation); }),
+            allCompanyJobs.end());
+        if (allCompanyJobs.empty()) {
+            res.affirmed = false;
+            res.status = "COMPANY_FOUND_NO_LOCATION_MATCH";
+            res.affirmationMessage = "Company Verified, No Openings in Location: '" + res.queriedCompany + "' has " +
+                                     std::to_string(totalBefore) + " active job offer(s) posted online, but none in \"" +
+                                     res.queriedLocation + "\".";
+            return res;
+        }
     }
 
     std::sort(allCompanyJobs.begin(), allCompanyJobs.end(), [](const WebJobPosting& a, const WebJobPosting& b) {

@@ -634,6 +634,10 @@ std::string HttpServer::buildHtmlPage(const std::string& activeSample,
          << "                <label class=\"field-label\" for=\"jobTitleInput\">Specific Job Title / Role</label>\n"
          << "                <input type=\"text\" id=\"jobTitleInput\" name=\"jobTitle\" class=\"text-input\" placeholder=\"e.g. Software Engineer, C++ Engineer\" value=\"" << escapeHtml(webState.queryJobTitle) << "\">\n"
          << "              </div>\n"
+         << "              <div>\n"
+         << "                <label class=\"field-label\" for=\"locationInput\">Location (optional)</label>\n"
+         << "                <input type=\"text\" id=\"locationInput\" name=\"location\" class=\"text-input\" placeholder=\"e.g. India, Bengaluru, Remote\" value=\"" << escapeHtml(webState.queryLocation) << "\">\n"
+         << "              </div>\n"
          << "            </div>\n"
          << "            <button type=\"submit\" name=\"action\" value=\"websearch\" class=\"btn-web-search\">🔍 Check Web &amp; Retrieve Job Requirements (C++)</button>\n";
 
@@ -1164,9 +1168,10 @@ std::string HttpServer::processRequest(const std::string& requestStr) {
         if (path == "/api/search-job") {
             std::string company = extractJsonField(body, "company");
             std::string jobTitle = extractJsonField(body, "jobTitle");
+            std::string location = extractJsonField(body, "location");
             std::string resumeText = extractJsonField(body, "resume");
 
-            WebJobSearchResult searchRes = webSearcher.searchJob(company, jobTitle, skillDb);
+            WebJobSearchResult searchRes = webSearcher.searchJob(company, jobTitle, skillDb, location);
 
             MatchResult matchRes;
             const MatchResult* matchPtr = nullptr;
@@ -1240,6 +1245,7 @@ std::string HttpServer::processRequest(const std::string& requestStr) {
             WebSearchPageState webState;
             webState.queryCompany = fields.count("companyName") ? trimCopy(fields["companyName"].content) : "";
             webState.queryJobTitle = fields.count("jobTitle") ? trimCopy(fields["jobTitle"].content) : "";
+            webState.queryLocation = fields.count("location") ? trimCopy(fields["location"].content) : "";
             webState.jobSourceMode = fields.count("jobSourceMode") ? trimCopy(fields["jobSourceMode"].content) : "preset";
             webState.webJobTitle = fields.count("webJobTitle") ? trimCopy(fields["webJobTitle"].content) : "";
             webState.webCompany = fields.count("webCompany") ? trimCopy(fields["webCompany"].content) : "";
@@ -1257,7 +1263,7 @@ std::string HttpServer::processRequest(const std::string& requestStr) {
                                                      webState);
                     return buildHttpResponse("200 OK", "text/html; charset=utf-8", html);
                 }
-                WebJobSearchResult sr = webSearcher.searchJob(webState.queryCompany, webState.queryJobTitle, skillDb);
+                WebJobSearchResult sr = webSearcher.searchJob(webState.queryCompany, webState.queryJobTitle, skillDb, webState.queryLocation);
                 webState.searchResult = &sr;
                 if (sr.affirmed) {
                     webState.jobSourceMode = "web";

@@ -37,6 +37,7 @@ struct WebJobSearchResult {
     std::string affirmationMessage;
     std::string queriedCompany;
     std::string queriedJobTitle;
+    std::string queriedLocation;    // empty = no location filter
 
     WebJobPosting bestMatch;
     std::vector<WebJobPosting> alternativeMatches; // Other matching jobs or other open roles at that company
@@ -50,7 +51,11 @@ public:
     // Searches live web job APIs in C++ for a specific job at a specific company
     WebJobSearchResult searchJob(const std::string& company,
                                  const std::string& jobTitle,
-                                 const SkillDatabase& skillDb) const;
+                                 const SkillDatabase& skillDb,
+                                 const std::string& location = "") const;
+
+    // True if a posting's location text matches the wanted place (e.g. "India" also matches "Bengaluru")
+    static bool locationMatches(const std::string& postingLocation, const std::string& wanted);
 
     // Low-level HTTPS/HTTP GET (WinHTTP on Windows, curl pipe on POSIX)
     static bool httpGet(const std::string& url, std::string& outBody, int& outHttpStatus, std::string& outError, int timeoutMs = 8000);

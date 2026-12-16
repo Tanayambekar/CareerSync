@@ -30,6 +30,7 @@ struct FormPart {
 struct WebSearchPageState {
     std::string queryCompany;
     std::string queryJobTitle;
+    std::string queryLocation;
     std::string jobSourceMode = "preset"; // "web" or "preset"
     std::string webJobTitle;
     std::string webCompany;

@@ -9,16 +9,18 @@
 #include <iostream>
 #include <string>
 
-static int runCliWebSearch(const std::string& company, const std::string& jobTitle, const std::string& resumePath) {
+static int runCliWebSearch(const std::string& company, const std::string& jobTitle, const std::string& resumePath,
+                           const std::string& location) {
     SkillDatabase skillDb;
     WebJobSearcher searcher;
 
     std::cout << "\n======================================================================\n";
     std::cout << "          CAREERSYNC C++ LIVE WEB JOB SEARCH ENGINE\n";
     std::cout << "======================================================================\n";
-    std::cout << "Searching web for: \"" << jobTitle << "\" @ \"" << company << "\"...\n\n";
+    std::cout << "Searching web for: \"" << jobTitle << "\" @ \"" << company << "\""
+              << (location.empty() ? "" : " in \"" + location + "\"") << "...\n\n";
 
-    WebJobSearchResult res = searcher.searchJob(company, jobTitle, skillDb);
+    WebJobSearchResult res = searcher.searchJob(company, jobTitle, skillDb, location);
 
     std::cout << "[Web Sources Checked]\n";
     for (const auto& log : res.sourceLogs) {
@@ -97,12 +99,19 @@ int main(int argc, char* argv[]) {
                       << "Usage:\n"
                       << "  careersync.exe [port]                              Start web UI server (default port: 8080)\n"
                       << "  careersync.exe --server [port]                     Start web UI server\n"
-                      << "  careersync.exe --search <company> <role> [resume]  Search live web for job @ company\n";
+                      << "  careersync.exe --search <company> <role> [resume] [--location <place>]\n"
+                      << "                                                     Search live web for job @ company (optionally only in a place)\n";
             return 0;
         }
         if (arg == "--search" && argc >= 4) {
-            std::string resumePath = (argc >= 5) ? argv[4] : "";
-            return runCliWebSearch(argv[2], argv[3], resumePath);
+            // Optional: [resume] and --location <place> (in any order after company and role)
+            std::string resumePath, location;
+            for (int i = 4; i < argc; ++i) {
+                std::string a = argv[i];
+                if ((a == "--location" || a == "-l") && i + 1 < argc) location = argv[++i];
+                else if (resumePath.empty()) resumePath = a;
+            }
+            return runCliWebSearch(argv[2], argv[3], resumePath, location);
         }
         // Accept both "careersync.exe 9000" and "careersync.exe --server 9000"
         if (arg == "--server" || arg == "-s") {
